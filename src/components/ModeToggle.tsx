@@ -13,14 +13,14 @@ export function ModeToggle({ isRecruiterMode, onToggle }: { isRecruiterMode: boo
         <button
           onClick={() => onToggle(false)}
           className={`relative flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium transition-all ${
-            !isRecruiterMode ? 'text-destructive-foreground' : 'text-muted-foreground hover:text-foreground'
+            !isRecruiterMode ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
           }`}
         >
           {!isRecruiterMode && (
             <motion.div
               layoutId="modeToggle"
-              className="absolute inset-0 bg-destructive rounded-xl shadow-lg"
-              style={{ boxShadow: '0 4px 20px hsl(var(--destructive) / 0.3)' }}
+              className="absolute inset-0 bg-primary rounded-xl shadow-lg"
+              style={{ boxShadow: '0 4px 24px hsl(var(--primary) / 0.32)' }}
               transition={{ type: 'spring', stiffness: 400, damping: 30 }}
             />
           )}

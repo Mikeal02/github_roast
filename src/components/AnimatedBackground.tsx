@@ -1,4 +1,4 @@
-import { useEffect, useRef, useMemo } from 'react';
+import { useEffect, useRef } from 'react';
 
 export function AnimatedBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -24,6 +24,19 @@ export function AnimatedBackground() {
       pulsePhase: number;
     }> = [];
 
+    const readPalette = () => {
+      const styles = getComputedStyle(document.documentElement);
+      return ['--primary', '--secondary', '--accent', '--terminal-yellow'].map((token, index) => {
+        const hue = Number.parseFloat(styles.getPropertyValue(token));
+        return Number.isFinite(hue) ? hue : [248, 190, 278, 42][index];
+      });
+    };
+    let hues = readPalette();
+    const themeObserver = new MutationObserver(() => {
+      hues = readPalette();
+    });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'style'] });
+
     const resize = () => {
       canvas.width = window.innerWidth;
       canvas.height = window.innerHeight;
@@ -36,8 +49,7 @@ export function AnimatedBackground() {
     };
     window.addEventListener('mousemove', handleMouseMove);
 
-    // Create particles with more variety
-    const hues = [142, 192, 270, 45]; // green, cyan, purple, yellow
+    // Keep the particle field in sync with the active theme's accent colors.
     for (let i = 0; i < 80; i++) {
       particles.push({
         x: Math.random() * canvas.width,
@@ -123,6 +135,7 @@ export function AnimatedBackground() {
 
     return () => {
       cancelAnimationFrame(animationId);
+      themeObserver.disconnect();
       window.removeEventListener('resize', resize);
       window.removeEventListener('mousemove', handleMouseMove);
     };
